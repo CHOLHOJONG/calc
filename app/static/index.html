@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Smart Calculator - Toddler Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🧸</div>
+      <div>
+        <h1 data-i18n="appTitle">Kids Smart Calculator</h1>
+        <p data-i18n="subtitle">Fun & Easy Math for Toddlers!</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <!-- Role Switcher -->
+      <select id="roleSelector" class="control-select">
+        <option value="CHILD" data-i18n="roleChild">Child Mode</option>
+        <option value="PARENT" data-i18n="roleParent">Parent Mode</option>
+        <option value="IT_ADMIN" data-i18n="roleAdmin">IT Admin Mode</option>
+      </select>
+
+      <!-- Language Selector -->
+      <select id="langSelector" class="control-select">
+        <option value="en">English (US)</option>
+        <option value="ko">한국어 (KO)</option>
+        <option value="zh">中文 (ZH)</option>
+        <option value="ja">日本語 (JA)</option>
+      </select>
+
+      <a href="/docs" target="_blank" class="doc-link" data-i18n="openDocs">OpenAPI 3.0 (/docs)</a>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main>
+    <!-- Calculator Card -->
+    <div class="calculator-card">
+      <div class="display-container">
+        <div id="displayHistory" class="display-history-preview"></div>
+        <div id="displayMain" class="display-main">0</div>
+      </div>
+
+      <div class="keypad">
+        <!-- Row 1 -->
+        <button class="btn btn-clear" onclick="handleClear()">C</button>
+        <button class="btn btn-num" onclick="handleInput('(')">(</button>
+        <button class="btn btn-num" onclick="handleInput(')')">)</button>
+        <button class="btn btn-op" onclick="handleOperator('/')">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn btn-num" onclick="handleInput('7')">7</button>
+        <button class="btn btn-num" onclick="handleInput('8')">8</button>
+        <button class="btn btn-num" onclick="handleInput('9')">9</button>
+        <button class="btn btn-op" onclick="handleOperator('*')">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn btn-num" onclick="handleInput('4')">4</button>
+        <button class="btn btn-num" onclick="handleInput('5')">5</button>
+        <button class="btn btn-num" onclick="handleInput('6')">6</button>
+        <button class="btn btn-op" onclick="handleOperator('-')">-</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-num" onclick="handleInput('1')">1</button>
+        <button class="btn btn-num" onclick="handleInput('2')">2</button>
+        <button class="btn btn-num" onclick="handleInput('3')">3</button>
+        <button class="btn btn-op" onclick="handleOperator('+')">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn btn-num" onclick="handleInput('0')">0</button>
+        <button class="btn btn-num" onclick="handleInput('.')">.</button>
+        <button class="btn btn-num" onclick="handleBackspace()">⌫</button>
+        <button class="btn btn-equals" onclick="handleCalculate()">=</button>
+      </div>
+    </div>
+
+    <!-- History Panel -->
+    <div class="history-card">
+      <div class="history-header">
+        <h2 data-i18n="historyTitle">Calculation History</h2>
+        <button id="btnClearAll" class="btn-clear-history" data-i18n="clearHistoryBtn" onclick="openParentGateModal('all')">Clear All</button>
+      </div>
+
+      <div id="historyList" class="history-list">
+        <!-- Dynamic History Items Rendered Here -->
+      </div>
+      <div id="historyEmpty" class="history-empty" data-i18n="historyEmpty">
+        No calculations yet! Let's do some math! 🎈
+      </div>
+    </div>
+  </main>
+
+  <!-- Parental Gate Modal -->
+  <div id="parentGateModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="parentGateTitle">🔒 Parents Only Gate</h3>
+        <p data-i18n="parentGateSubtitle">To delete history, please enter the Parent PIN (Default: 1234) or solve the puzzle.</p>
+      </div>
+
+      <div class="modal-body">
+        <div class="input-group">
+          <label data-i18n="pinLabel">Enter 4-Digit Parent PIN:</label>
+          <input type="password" id="parentPinInput" class="input-control" maxlength="6" data-i18n-placeholder="pinPlaceholder" placeholder="PIN (e.g. 1234)">
+        </div>
+
+        <div class="input-group">
+          <label data-i18n="mathChallengeLabel">Or solve this puzzle: What is 7 × 8 ?</label>
+          <input type="number" id="mathChallengeInput" class="input-control" data-i18n-placeholder="mathChallengePlaceholder" placeholder="Enter answer">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" data-i18n="cancelBtn" onclick="closeParentGateModal()">Cancel</button>
+        <button class="btn-modal-submit" data-i18n="unlockBtn" onclick="submitParentGate()">Unlock & Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <p><span data-i18n="slaNotice">⚡ Latency SLA: &lt; 3.0s guaranteed</span> | Project: <strong>cholho-proj</strong> | CI/CD: GitHub Actions</p>
+  </footer>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
