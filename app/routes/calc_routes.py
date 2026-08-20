@@ -239,5 +239,5 @@ async def health_check():
         "status": "healthy",
         "service": "kids-calculator-service",
         "version": "1.0.0",
-        "project": "cholho-proj"
+        "project": "cholho-prj"
     }

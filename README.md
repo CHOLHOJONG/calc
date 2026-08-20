@@ -1,6 +1,6 @@
 # Kids Smart Calculator & OpenAPI 3.0 Mock MCP Backend
 
-A cheerful, toddler-friendly calculator web service and OpenAPI 3.0-compliant FastAPI mock database server with Model Context Protocol (MCP) tool support, parental security controls, 4-language i18n localization, and GitHub Actions CI/CD for Google Cloud project `cholho-proj`.
+A cheerful, toddler-friendly calculator web service and OpenAPI 3.0-compliant FastAPI mock database server with Model Context Protocol (MCP) tool support, parental security controls, 4-language i18n localization, and GitHub Actions CI/CD for Google Cloud project `cholho-prj`.
 
 ---
 
@@ -26,7 +26,7 @@ A cheerful, toddler-friendly calculator web service and OpenAPI 3.0-compliant Fa
 6. **Performance SLA**:
    - Sub-3.0 second latency guaranteed for all history retrieval and deletion requests (actual P95 < 50ms).
 7. **CI/CD & Cloud Infrastructure**:
-   - Automated GitHub Actions workflow for linting, testing, Docker container build, and Cloud Run deployment on `cholho-proj`.
+   - Automated GitHub Actions workflow for linting, testing, Docker container build, and Cloud Run deployment on `cholho-prj`.
 
 ---
 
@@ -81,7 +81,7 @@ docker run -p 8080:8080 kids-calc-service:latest
 ├── README.md                    # Project documentation
 ├── .github/
 │   └── workflows/
-│       └── ci-cd.yml            # GitHub Actions CI/CD for cholho-proj
+│       └── ci-cd.yml            # GitHub Actions CI/CD for cholho-prj
 ├── app/
 │   ├── __init__.py
 │   ├── main.py                  # FastAPI entry point & OpenAPI 3.0 configuration

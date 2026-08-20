@@ -4,14 +4,14 @@
 **Date**: 2026-08-20  
 **Author**: Calculator Project Engineering & Product Team  
 **Version**: v1.0  
-**Target Cloud Project**: `cholho-proj`  
+**Target Cloud Project**: `cholho-prj`  
 **Target Repository**: GitHub (with GitHub Actions CI/CD)  
 
 ---
 
 ## 1. Executive Summary
 
-- **Purpose**: Develop an intuitive, toddler-friendly web calculator supporting four fundamental arithmetic operations (addition, subtraction, multiplication, and division), equipped with calculation history tracking, an OpenAPI 3.0-compliant FastAPI mock database MCP (Model Context Protocol) server, role-based security access control, and automated GitHub Actions CI/CD pipelines deployed to Google Cloud project `cholho-proj`.
+- **Purpose**: Develop an intuitive, toddler-friendly web calculator supporting four fundamental arithmetic operations (addition, subtraction, multiplication, and division), equipped with calculation history tracking, an OpenAPI 3.0-compliant FastAPI mock database MCP (Model Context Protocol) server, role-based security access control, and automated GitHub Actions CI/CD pipelines deployed to Google Cloud project `cholho-prj`.
 - **Background**: Early childhood educational tools require simple, engaging, and error-tolerant user interfaces. Furthermore, parents and educators require visibility into a child's learning history while preventing accidental data tampering or deletion through parental controls. The backend services need to be architected with modern standards—exposing an OpenAPI 3.0 mock backend via FastAPI and Model Context Protocol (MCP) server tools—enabling seamless integration with AI agents, fast prototyping (< 3.0s SLA), multi-language internationalization (English, Korean, Chinese, Japanese), and automated GitHub Actions delivery.
 
 ---
@@ -23,7 +23,7 @@
 - **Objective 3 (Parental Gate & Role-Based Security)**: Restrict calculation history deletion strictly to parents/guardians via a parental gate mechanism. Restrict history reading strictly to the record creator (the active child/session profile) and authorized IT Administrators.
 - **Objective 4 (Performance SLA)**: Guarantee sub-3-second end-to-end response times (< 3.0s) for all history storage, retrieval, and deletion operations across web and MCP interfaces.
 - **Objective 5 (Global Accessibility & i18n)**: Provide out-of-the-box multilingual support with English as the default language, alongside full localization for Korean (한국어), Chinese (中文), and Japanese (日本語).
-- **Objective 6 (Automated CI/CD & Delivery)**: Automate source code linting, unit testing, container build, and deployment to Google Cloud project `cholho-proj` via GitHub Actions on every commit and pull request.
+- **Objective 6 (Automated CI/CD & Delivery)**: Automate source code linting, unit testing, container build, and deployment to Google Cloud project `cholho-prj` via GitHub Actions on every commit and pull request.
 
 ### Success Metrics (KPIs)
 | Metric | Target | Description |
@@ -50,7 +50,7 @@
    - Authorized to inspect diagnostic logs and manage calculation records across all profiles.
 4. **DevOps / Cloud Engineer**:
    - Maintains GitHub repository source code and GitHub Actions CI/CD workflows.
-   - Oversees containerized deployment to Google Cloud project `cholho-proj`.
+   - Oversees containerized deployment to Google Cloud project `cholho-prj`.
 
 ---
 
@@ -74,7 +74,7 @@
   - Parental gate authentication for history deletion endpoints.
   - Creator and IT Admin isolation for history retrieval endpoints.
 - **CI/CD & Cloud Deployment**:
-  - GitHub Actions automated workflow for test execution, linting, Docker containerization, and Cloud Run deployment on `cholho-proj`.
+  - GitHub Actions automated workflow for test execution, linting, Docker containerization, and Cloud Run deployment on `cholho-prj`.
 
 ### Out-of-Scope (Future Enhancements)
 - Scientific/Engineering calculation modes (trigonometry, calculus, logarithms).
@@ -94,7 +94,7 @@
 - **BR-6 (Creator and IT Admin Data Isolation)**: Calculation history records shall only be readable by the creator who generated the record and authorized IT Administrators. Standard users cannot view another user's calculation history (HTTP 403 Forbidden).
 - **BR-7 (Performance & Latency SLA < 3.0s)**: All history query and deletion operations must respond within 3.0 seconds under standard network conditions (target P95 < 500ms).
 - **BR-8 (Multilingual UI Support)**: The user interface must support English as the default language (`en`), with on-the-fly switching to Korean (`ko`), Chinese (`zh`), and Japanese (`ja`).
-- **BR-9 (GitHub Actions Automated CI/CD)**: Every commit and pull request pushed to the GitHub repository must automatically trigger a GitHub Actions workflow that executes linting, unit testing, container build, and continuous deployment to Google Cloud project `cholho-proj`.
+- **BR-9 (GitHub Actions Automated CI/CD)**: Every commit and pull request pushed to the GitHub repository must automatically trigger a GitHub Actions workflow that executes linting, unit testing, container build, and continuous deployment to Google Cloud project `cholho-prj`.
 
 ---
 
@@ -107,9 +107,9 @@
 - **Constraints**:
   - Response time must remain strictly under 3.0 seconds.
   - Backend must be implemented in Python FastAPI with OpenAPI 3.0 schema export.
-  - Cloud infrastructure is constrained to Google Cloud project `cholho-proj`.
+  - Cloud infrastructure is constrained to Google Cloud project `cholho-prj`.
 - **Dependencies**:
-  - Google Cloud project `cholho-proj` (Artifact Registry, Cloud Run).
+  - Google Cloud project `cholho-prj` (Artifact Registry, Cloud Run).
   - GitHub repository with GitHub Actions runner access and secrets configuration.
 
 ---

@@ -4,7 +4,7 @@
 **Date**: 2026-08-20  
 **Author**: Calculator Engineering Team  
 **Version**: v1.0  
-**Target Cloud Project**: `cholho-proj`  
+**Target Cloud Project**: `cholho-prj`  
 **Target Repository**: GitHub (with GitHub Actions CI/CD)  
 
 ---
@@ -18,8 +18,8 @@
 - **Security & Authorization Layer**: Role-Based Access Control (RBAC) enforcing:
   - **Creator & IT Admin Only**: Access to view calculation histories.
   - **Parent Only**: Access to delete calculation histories.
-- **CI/CD & Delivery Layer**: GitHub Actions automated pipeline for linting, testing, Docker containerization, and continuous deployment to Google Cloud project `cholho-proj`.
-- **Target Cloud Platform**: Google Cloud Run in project `cholho-proj` (Region: `asia-northeast3`).
+- **CI/CD & Delivery Layer**: GitHub Actions automated pipeline for linting, testing, Docker containerization, and continuous deployment to Google Cloud project `cholho-prj`.
+- **Target Cloud Platform**: Google Cloud Run in project `cholho-prj` (Region: `asia-northeast3`).
 
 ```mermaid
 flowchart TD
@@ -33,7 +33,7 @@ flowchart TD
         RBAC["Creator & IT Admin Isolation\n(Role: CREATOR / IT_ADMIN)"]
     end
 
-    subgraph Backend ["FastAPI & MCP Backend (cholho-proj)"]
+    subgraph Backend ["FastAPI & MCP Backend (cholho-prj)"]
         MCPServer["MCP Tool Adapter\n(JSON-RPC / SSE / stdio)"]
         FastAPI["FastAPI App (OpenAPI 3.0)\n/api/v1/calculate\n/api/v1/history"]
         MockDB[("Thread-Safe In-Memory Mock DB\nCalculation History Store")]
@@ -42,7 +42,7 @@ flowchart TD
     subgraph DevOps ["DevOps & CI/CD"]
         GitHub["GitHub Repository"]
         GHActions["GitHub Actions CI/CD"]
-        GCR["GCP Artifact Registry / Cloud Run\n(Project: cholho-proj)"]
+        GCR["GCP Artifact Registry / Cloud Run\n(Project: cholho-prj)"]
     end
 
     WebUI -->|HTTP / JSON| FastAPI
@@ -298,9 +298,9 @@ The frontend and API support four languages with English (`en`) as the default:
   - Executes unit and integration test suite (`pytest`) validating arithmetic operations, OpenAPI 3.0 schema generation, RBAC policies, and parental gate deletion security.
 - **Continuous Deployment (CD)**:
   - Runs automatically on merge/push to `main`.
-  - Authenticates to Google Cloud project `cholho-proj`.
-  - Builds and tags container image in Google Cloud Artifact Registry (`asia-northeast3-docker.pkg.dev/cholho-proj/calc-repo/kids-calc-service:${{ github.sha }}`).
-  - Deploys container to Google Cloud Run in project `cholho-proj`.
+  - Authenticates to Google Cloud project `cholho-prj`.
+  - Builds and tags container image in Google Cloud Artifact Registry (`asia-northeast3-docker.pkg.dev/cholho-prj/calc-repo/kids-calc-service:${{ github.sha }}`).
+  - Deploys container to Google Cloud Run in project `cholho-prj`.
 
 ### 8.2 GitHub Actions Workflow Specification (`.github/workflows/ci-cd.yml`)
 
@@ -342,7 +342,7 @@ jobs:
           pytest tests/ -v
 
   deploy:
-    name: Build & Deploy to Google Cloud (cholho-proj)
+    name: Build & Deploy to Google Cloud (cholho-prj)
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -358,7 +358,7 @@ jobs:
       - name: Set up Google Cloud SDK
         uses: google-github-actions/setup-gcloud@v2
         with:
-          project_id: "cholho-proj"
+          project_id: "cholho-prj"
 
       - name: Configure Docker for Artifact Registry
         run: |
@@ -366,18 +366,18 @@ jobs:
 
       - name: Build & Push Container Image
         run: |
-          IMAGE_TAG="asia-northeast3-docker.pkg.dev/cholho-proj/calc-repo/kids-calc-service:${{ github.sha }}"
+          IMAGE_TAG="asia-northeast3-docker.pkg.dev/cholho-prj/calc-repo/kids-calc-service:${{ github.sha }}"
           docker build -t $IMAGE_TAG .
           docker push $IMAGE_TAG
 
-      - name: Deploy to Cloud Run (cholho-proj)
+      - name: Deploy to Cloud Run (cholho-prj)
         run: |
-          IMAGE_TAG="asia-northeast3-docker.pkg.dev/cholho-proj/calc-repo/kids-calc-service:${{ github.sha }}"
+          IMAGE_TAG="asia-northeast3-docker.pkg.dev/cholho-prj/calc-repo/kids-calc-service:${{ github.sha }}"
           gcloud run deploy kids-calc-service \
             --image $IMAGE_TAG \
             --platform managed \
             --region asia-northeast3 \
-            --project cholho-proj \
+            --project cholho-prj \
             --allow-unauthenticated \
             --set-env-vars ENVIRONMENT=production,DEFAULT_LANGUAGE=en
 ```

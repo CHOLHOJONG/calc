@@ -34,7 +34,7 @@ jobs:
           pytest tests/ -v --junitxml=test-results.xml
 
   deploy:
-    name: Build & Deploy to Google Cloud (cholho-proj)
+    name: Build & Deploy to Google Cloud (cholho-prj)
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -50,7 +50,7 @@ jobs:
       - name: Set up Google Cloud SDK
         uses: google-github-actions/setup-gcloud@v2
         with:
-          project_id: "cholho-proj"
+          project_id: "cholho-prj"
 
       - name: Configure Docker for Artifact Registry
         run: |
@@ -58,17 +58,17 @@ jobs:
 
       - name: Build & Push Container Image
         run: |
-          IMAGE_TAG="asia-northeast3-docker.pkg.dev/cholho-proj/calc-repo/kids-calc-service:${{ github.sha }}"
+          IMAGE_TAG="asia-northeast3-docker.pkg.dev/cholho-prj/calc-repo/kids-calc-service:${{ github.sha }}"
           docker build -t $IMAGE_TAG .
           docker push $IMAGE_TAG
 
-      - name: Deploy to Cloud Run (cholho-proj)
+      - name: Deploy to Cloud Run (cholho-prj)
         run: |
-          IMAGE_TAG="asia-northeast3-docker.pkg.dev/cholho-proj/calc-repo/kids-calc-service:${{ github.sha }}"
+          IMAGE_TAG="asia-northeast3-docker.pkg.dev/cholho-prj/calc-repo/kids-calc-service:${{ github.sha }}"
           gcloud run deploy kids-calc-service \
             --image $IMAGE_TAG \
             --platform managed \
             --region asia-northeast3 \
-            --project cholho-proj \
+            --project cholho-prj \
             --allow-unauthenticated \
             --set-env-vars ENVIRONMENT=production,DEFAULT_LANGUAGE=en
